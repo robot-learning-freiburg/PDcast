@@ -1,0 +1,45 @@
+name: pdcast
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+    # Core dependencies
+    - torch==1.12.1+cu113 --extra-index-url https://download.pytorch.org/whl/cu113
+    - torchvision==0.13.1+cu113 --extra-index-url https://download.pytorch.org/whl/cu113
+    - torchaudio==0.12.1+cu113 --extra-index-url https://download.pytorch.org/whl/cu113
+
+    # Deep learning utilities
+    - tensorboardX
+    - mmcv==2.0.0rc4
+    - mmengine==0.10.3
+    - openmim
+
+    # Computer vision and image processing
+    - opencv-python==4.5.4.60
+    - Pillow==9.1.0
+    - scikit-image
+    - kornia
+
+    # Scientific computing
+    - numpy>=1.20,<2.0
+    - scipy
+
+    # Visualization and logging
+    - matplotlib
+    - seaborn
+    - wandb
+
+    # Configuration management
+    - yacs
+    - PyYAML
+
+    # Utilities
+    - tqdm
+    - pytest-shutil
+
+    # GPU acceleration
+    - faiss-gpu

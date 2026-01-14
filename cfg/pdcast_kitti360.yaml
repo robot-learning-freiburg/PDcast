@@ -1,0 +1,70 @@
+model:
+    name: 'pdcast'
+    backbone: 'swin'
+    dilations: [(1,2), (1,1), (2,7), (6,5), (2,1)]
+    make_depth: True
+    make_sflow: False
+    make_semantic: True
+    make_instance: True
+
+    instance_head:
+        use_thing_mask: False
+    semantic_head:
+        use_guda_fusion: False
+
+train:
+    nof_epochs: 60
+    batch_size_per_gpu: 1
+    nof_workers_per_gpu: 2
+    optimizer:
+        learning_rate: 0.0001
+    scheduler:
+        type: 'StepLR'
+        step_lr:
+            step_size: 9000000
+
+val:
+    batch_size_per_gpu: 6
+    nof_workers_per_gpu: 6
+
+dataset:
+    name: 'kitti_360_fc'
+    path: '<PATH_TO_KITTI360_DATASET>'  # Replace with absolute path to KITTI-360 dataset root
+    forecast_mode: True
+    with_panoptic: True
+    feed_img_size: [192, 704]
+    offsets: [-3, -2, -1, 0, 1, 2, 3, 4, 5, 6] # - indicates offset for forecast mode.
+    return_only_rgb: False
+    train_split: train
+    val_split: val
+    context_frames: [-3, -2, -1, 0]
+    forecast_frames: [0, 1, 3, 5]
+
+
+semantics:
+    class_weights: [1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1., 1.]
+    top_k: 0.2
+
+depth:
+    num_recon_scales: 5
+
+losses:
+    weights:
+        depth_recon: 10.0 
+        depth_smth: 0.001
+        flow_smth: 10.0
+        flow_sparsity: 10.0
+        semantic: 1.0
+        center: 20.0
+        offset: .1
+        thing_mask: .5
+
+visualization:
+    scale: .5
+    prediction_frames: [0, 1, 3, 5]
+
+logging:
+    log_train_samples: False
+    log_step_interval: 10
+    val_epoch_interval: 5
+    save_checkpoint_interval: 1
